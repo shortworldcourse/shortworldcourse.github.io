@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>USA (1–2 Year Courses) & Japan Language Schools | Short World Course</title>
+  <meta name="description" content="How to enroll in short-term and 1–2 year language programs in the USA (Form I-20) and language schools in Japan. Step-by-step guide." />
+  <script src="https://tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased leading-relaxed">
+
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40">
+    <div class="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
+      <a href="index.html" class="font-extrabold text-slate-900 text-base sm:text-lg flex items-center gap-2">
+        <span>🌍</span> Short World Course
+      </a>
+      <div class="flex items-center gap-3">
+        <button onclick="toggleLang()" id="lang-btn" class="border border-slate-300 text-xs font-bold px-2.5 py-1.5 rounded-lg">RU</button>
+        <a href="index.html" id="back-btn" class="text-xs sm:text-sm font-semibold text-blue-700 hover:underline">← Back to Main</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 py-10 sm:py-14 space-y-8">
+    <article class="bg-white p-6 sm:p-10 rounded-3xl shadow-sm border border-slate-100 space-y-6">
+      <div class="aspect-video w-full rounded-2xl overflow-hidden bg-gradient-to-r from-blue-900 to-indigo-800 relative">
+        <img src="images/usa.jpg" alt="USA and Japan Study" onerror="this.style.display='none'" class="w-full h-full object-cover" />
+      </div>
+
+      <h1 id="art-title" class="text-2xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
+        Language Programs in the USA (2 Weeks to 2 Years) & Study in Japan
+      </h1>
+
+      <div id="art-body" class="space-y-5 text-slate-700 text-base sm:text-lg"></div>
+
+      <div class="pt-6 border-t border-slate-100 flex flex-col sm:flex-row gap-3 justify-between items-center">
+        <p id="cta-txt" class="text-sm font-semibold text-slate-600">Want a custom budget calculation for USA or Japan?</p>
+        <a href="index.html#apply" id="cta-btn" class="bg-slate-900 text-white text-sm font-bold px-6 py-3 rounded-xl hover:bg-slate-800 transition">Request Personal Plan</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="text-center text-xs text-slate-400 py-8 space-y-2">
+    <p>Contact: <a href="mailto:lololandingpage@gmail.com" class="text-slate-600 underline">lololandingpage@gmail.com</a> | Instagram & Threads: @shortworldcourse</p>
+    <p>© 2026 Short World Course</p>
+  </footer>
+
+  <script>
+    let lang = 'en';
+    const data = {
+      en: {
+        back: '← Back to Main',
+        title: 'Language Programs in the USA (2 Weeks to 2 Years) & Study in Japan',
+        ctaTxt: 'Want a custom budget calculation for USA or Japan?',
+        ctaBtn: 'Request Personal Plan',
+        html: `
+          <p>Studying in the United States and Japan remains one of the most effective ways to master a language through complete cultural immersion. Importantly, accredited language schools have <strong>no upper age limits</strong>—students aged 18 to 55+ study side by side.</p>
+          <h2 class="text-xl font-bold text-slate-900 pt-2">1. USA: From Intensive Vacations to 1–2 Year Academic Tracks</h2>
+          <p>In the US, programs are divided into two flexible formats:</p>
+          <ul class="list-disc pl-5 space-y-2">
+            <li><strong>Short-term courses (2–12 weeks):</strong> Part-time conversational English in New York, Boston, Miami, or Los Angeles.</li>
+            <li><strong>Long-term programs (1 to 2 years):</strong> Full-time intensive English or University Pathway courses. Accredited schools issue official enrollment documents (such as Form I-20) required for student visa applications.</li>
+          </ul>
+          <h2 class="text-xl font-bold text-slate-900 pt-2">2. Japan: Tokyo, Osaka, and Kyoto Schools</h2>
+          <p>Japanese language schools offer seasonal short courses (from 2–4 weeks in spring or summer) as well as long-term academic programs (6 months to 2 years) designed for university admission or career building in Japan.</p>
+          <h2 class="text-xl font-bold text-slate-900 pt-2">How We Help</h2>
+          <p>We analyze your current level and budget, select accredited schools, communicate with admissions, and refer you to vetted visa partners for smooth document filing.</p>
+        `
+      },
+      ru: {
+        back: '← На главную',
+        title: 'Языковые курсы в США (от 2 недель до 2 лет) и учеба в Японии: как выбрать программу',
+        ctaTxt: 'Нужен расчет бюджета под США или Японию?',
+        ctaBtn: 'Запросить личный план',
+        html: `
+          <p>Обучение в США и Японии — один из самых сильных способов заговорить на языке благодаря полному погружению в среду. Важный плюс аккредитованных языковых школ: здесь <strong>нет верхнего возрастного порога</strong> — учиться можно и в 20, и в 35, и в 50 лет.</p>
+          <h2 class="text-xl font-bold text-slate-900 pt-2">1. США: от коротких курсов до программ на 1–2 года</h2>
+          <p>В Америке доступны два основных формата обучения:</p>
+          <ul class="list-disc pl-5 space-y-2">
+            <li><strong>Краткосрочные курсы (2–12 недель):</strong> разговорный английский в Нью-Йорке, Бостоне, Майами или Лос-Анджелесе.</li>
+            <li><strong>Длительные программы (1–2 года):</strong> интенсивный академический английский и подготовка к поступлению в американские колледжи и вузы (Pathway). Школы выдают официальное приглашение (Form I-20) для подачи на студенческую визу.</li>
+          </ul>
+          <h2 class="text-xl font-bold text-slate-900 pt-2">2. Япония: языковые школы в Токио, Осаке и Киото</h2>
+          <p>В Японии популярны как короткие сезонные поездки на 2–4 недели, так и долгосрочные программы на 1–2 года с возможностью дальнейшего поступления в японские вузы или трудоустройства.</p>
+          <h2 class="text-xl font-bold text-slate-900 pt-2">Чем мы помогаем</h2>
+          <p>Мы подбираем школу под ваш бюджет, ведем переписку с приемной комиссией, помогаем получить приглашение и передаем вас проверенным визовым партнерам для оформления документов.</p>
+        `
+      }
+    };
+    function toggleLang() {
+      lang = lang === 'en' ? 'ru' : 'en';
+      document.getElementById('lang-btn').innerText = lang === 'en' ? 'RU' : 'EN';
+      render();
+    }
+    function render() {
+      const t = data[lang];
+      document.getElementById('back-btn').innerText = t.back;
+      document.getElementById('art-title').innerText = t.title;
+      document.getElementById('art-body').innerHTML = t.html;
+      document.getElementById('cta-txt').innerText = t.ctaTxt;
+      document.getElementById('cta-btn').innerText = t.ctaBtn;
+    }
+    render();
+  </script>
+</body>
+</html>
