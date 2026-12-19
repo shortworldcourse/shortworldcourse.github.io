@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Short World Course — Обучение за рубежом для студентов из СНГ</title>
+<meta name="description" content="Short World Course — индивидуальные планы обучения для студентов из Беларуси, России, Казахстана и других стран СНГ. США, Япония, Великобритания, Италия, Испания, Португалия, Дубай.">
+<meta name="theme-color" content="#0A1128">
+<meta property="og:title" content="Short World Course — Обучение за рубежом для студентов из СНГ">
+<meta property="og:description" content="Индивидуальные планы обучения: США, Япония, Великобритания, Италия, Испания, Португалия, Дубай.">
+<meta property="og:image" content="logo.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="logo.jpg" type="image/jpeg">
+<script>
+  (function(){
+    try{
+      var l = localStorage.getItem('swc_lang') || 'ru';
+      document.documentElement.lang = l;
+    }catch(e){}
+  })();
+</script>
+<style>
+  :root{
+    --navy:#0A1128; --navy2:#1B2A4E; --amber:#F59E0B; --amber2:#D97706;
+    --ink:#0F172A; --muted:#64748B; --line:#E6EAF2;
+    --white:#FFFFFF; --soft:#F6F8FC;
+    --radius:18px; --shadow:0 10px 30px rgba(10,17,40,.06);
+    --shadow-lg:0 24px 60px rgba(10,17,40,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    color:var(--ink);background:var(--white);line-height:1.55;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer}
+  section[id]{scroll-margin-top:84px}
+
+  header{
+    position:sticky;top:0;z-index:100;height:72px;
+    background:rgba(10,17,40,.94);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+    display:flex;align-items:center;
+  }
+  .header-inner{
+    width:100%;max-width:1200px;margin:0 auto;padding:0 20px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+  }
+  .brand{display:flex;align-items:center;gap:12px;min-width:0;text-decoration:none;color:inherit}
+  .brand img{width:44px;height:44px;border-radius:10px;object-fit:cover;flex-shrink:0;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+  .brand-text{display:flex;flex-direction:column;min-width:0}
+  .brand-title{color:#fff;font-weight:800;font-size:16px;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand-sub{color:rgba(255,255,255,.55);font-size:9.5px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;white-space:nowrap}
+  .main-nav{display:flex;align-items:center;gap:22px;margin-left:8px}
+  .main-nav a{color:rgba(255,255,255,.78);font-size:13.5px;font-weight:700;transition:color .2s ease;white-space:nowrap;position:relative}
+  .main-nav a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--amber);transform:scaleX(0);transform-origin:left;transition:transform .25s ease;border-radius:2px}
+  .main-nav a:hover{color:#fff}
+  .main-nav a:hover::after{transform:scaleX(1)}
+  .lang{display:flex;align-items:center;gap:2px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:3px;flex-shrink:0}
+  .lang button{border:none;background:transparent;color:rgba(255,255,255,.65);font-size:12px;font-weight:700;padding:6px 13px;border-radius:999px;transition:background .25s ease,color .25s ease;letter-spacing:.5px}
+  .lang button.active{background:var(--amber);color:#0A1128}
+  .lang button:hover:not(.active){color:#fff}
+
+  .hero{
+    background:
+      radial-gradient(circle at 80% 20%,rgba(245,158,11,.22),transparent 55%),
+      radial-gradient(circle at 10% 90%,rgba(56,189,248,.12),transparent 55%),
+      linear-gradient(135deg,#0A1128 0%,#1B2A4E 100%);
+    color:#fff;padding:96px 20px 110px;position:relative;overflow:hidden;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:
+      linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+    background-size:56px 56px;
+    mask-image:radial-gradient(circle at center,#000 30%,transparent 75%);
+    -webkit-mask-image:radial-gradient(circle at center,#000 30%,transparent 75%);
+  }
+  .hero-inner{max-width:1000px;margin:0 auto;position:relative;z-index:2;text-align:center}
+  .hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.4);color:#FCD34D;font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;padding:8px 18px;border-radius:999px;margin-bottom:26px}
+  .hero h1{font-size:clamp(34px,5.8vw,64px);line-height:1.05;font-weight:800;letter-spacing:-2px;margin-bottom:22px}
+  .hero h1 span{color:var(--amber)}
+  .hero p{font-size:clamp(15px,2vw,19px);color:rgba(255,255,255,.78);max-width:740px;margin:0 auto 38px;line-height:1.6}
+  .hero-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:15px;padding:15px 30px;border-radius:999px;border:none;transition:transform .22s ease,box-shadow .22s ease,background .22s ease;min-height:50px}
+  .btn-amber{background:var(--amber);color:#0A1128;box-shadow:0 10px 28px rgba(245,158,11,.35)}
+  .btn-amber:hover{transform:translateY(-3px);background:#FBBF24;box-shadow:0 16px 36px rgba(245,158,11,.45)}
+  .btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.28)}
+  .btn-ghost:hover{transform:translateY(-3px);background:rgba(255,255,255,.16)}
+  .btn:focus-visible{outline:3px solid #FCD34D;outline-offset:3px}
+  .hero-stats{display:flex;justify-content:center;gap:48px;flex-wrap:wrap;margin-top:58px}
+  .hero-stat{font-variant-numeric:tabular-nums}
+  .hero-stat strong{display:block;font-size:32px;font-weight:800;color:var(--amber)}
+  .hero-stat span{font-size:12.5px;color:rgba(255,255,255,.6);letter-spacing:.5px}
+
+  .hero-tag,.hero h1,.hero p,.hero-actions,.hero-stats{opacity:0;transform:translateY(18px);animation:heroIn .7s ease forwards}
+  .hero-tag{animation-delay:.02s}.hero h1{animation-delay:.08s}.hero p{animation-delay:.14s}.hero-actions{animation-delay:.2s}.hero-stats{animation-delay:.26s}
+  @keyframes heroIn{to{opacity:1;transform:translateY(0)}}
+
+  .reveal{opacity:1;transform:none;transition:opacity .45s ease,transform .45s ease}
+  .js-ready .reveal{opacity:0;transform:translateY(18px)}
+  .js-ready .reveal.visible{opacity:1;transform:translateY(0);will-change:opacity,transform}
+  @media (prefers-reduced-motion:reduce){
+    .hero-tag,.hero h1,.hero p,.hero-actions,.hero-stats{animation:none;opacity:1;transform:none}
+    .reveal{opacity:1!important;transform:none!important}
+  }
+
+  section{padding:88px 20px}
+  .sec-white{background:var(--white)}
+  .sec-soft{background:var(--soft)}
+  .container{max-width:1200px;margin:0 auto}
+  .sec-head{text-align:center;max-width:720px;margin:0 auto 52px}
+  .sec-kicker{color:var(--amber2);font-size:12px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;margin-bottom:12px}
+  .sec-head h2{font-size:clamp(28px,3.8vw,44px);font-weight:800;letter-spacing:-1.2px;line-height:1.12;margin-bottom:14px}
+  .sec-head p{color:var(--muted);font-size:16px}
+
+  .grid12{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+  .card{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);transition:transform .35s ease,box-shadow .35s ease;display:flex;flex-direction:column;position:relative}
+  .card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+  .card-media{overflow:hidden;aspect-ratio:16/10;position:relative;background:#0A1128}
+  .card-media img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+  .card:hover .card-media img{transform:scale(1.05)}
+  .card-body{padding:22px 22px 26px;display:flex;flex-direction:column;flex:1}
+  .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-bottom:12px;align-self:flex-start}
+  .tag-amber{background:#FEF3C7;color:#B45309}
+  .tag-blue{background:#DBEAFE;color:#1D4ED8}
+  .tag-green{background:#D1FAE5;color:#047857}
+  .tag-purple{background:#EDE9FE;color:#6D28D9}
+  .tag-rose{background:#FFE4E6;color:#BE123C}
+  .card h3{font-size:20px;font-weight:800;letter-spacing:-.4px;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:14.5px;line-height:1.55;flex:1}
+  .card-link{margin-top:18px;font-size:14px;font-weight:700;color:var(--amber2);display:inline-flex;align-items:center;gap:6px;transition:gap .25s ease}
+  .card:hover .card-link{gap:11px}
+  .span-4{grid-column:span 4}
+  .span-3{grid-column:span 3}
+
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .step{background:#fff;border-radius:var(--radius);padding:28px 24px;box-shadow:var(--shadow);border:1px solid var(--line);transition:transform .3s ease,box-shadow .3s ease;position:relative;overflow:hidden}
+  .step::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--amber),transparent);opacity:0;transition:opacity .3s ease}
+  .step:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+  .step:hover::before{opacity:1}
+  .step-num{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0A1128,#1B2A4E);color:var(--amber);font-weight:800;font-size:17px;margin-bottom:16px;font-variant-numeric:tabular-nums}
+  .step h4{font-size:16.5px;font-weight:800;margin-bottom:8px}
+  .step p{color:var(--muted);font-size:14px;line-height:1.55}
+
+  .form-wrap{background:#fff;border-radius:22px;box-shadow:0 24px 60px rgba(10,17,40,.10), 0 2px 0 rgba(255,255,255,.6) inset;border:1px solid var(--line);padding:0;max-width:900px;margin:0 auto;position:relative;overflow:hidden}
+  .form-wrap::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#F59E0B,#FBBF24,#F59E0B)}
+  .form-head{text-align:center;padding:34px 28px 6px}
+  .form-head h3{font-size:22px;font-weight:800;letter-spacing:-.4px;margin-bottom:6px}
+  .form-head p{color:var(--muted);font-size:14.5px}
+  .form-table{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line);margin-top:24px}
+  .form-cell{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:7px;min-width:0}
+  .form-cell:nth-child(odd){border-right:1px solid var(--line)}
+  .form-cell.full{grid-column:1/-1;border-right:none}
+  .form-cell label{font-size:11.5px;font-weight:800;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+  .form-cell input,.form-cell select,.form-cell textarea{width:100%;height:44px;min-height:44px;padding:0 14px;font-size:14.5px;font-family:inherit;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);transition:border-color .2s ease,box-shadow .2s ease;outline:none;-webkit-appearance:none;appearance:none}
+  .form-cell select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path fill='%2364748B' d='M6 8L0 0h12z'/></svg>");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+  .form-cell textarea{height:110px;min-height:110px;padding:12px 14px;resize:vertical;line-height:1.5}
+  .form-cell input:focus,.form-cell select:focus,.form-cell textarea:focus{border-color:var(--amber);box-shadow:0 0 0 4px rgba(245,158,11,.14)}
+  .form-actions{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:22px 22px 8px}
+  .btn-send{height:52px;min-height:52px;border-radius:12px;font-weight:800;font-size:14.5px;border:none;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+  .btn-tg{background:linear-gradient(135deg,#229ED9,#1C8FD0);color:#fff;box-shadow:0 8px 22px rgba(34,158,217,.3)}
+  .btn-tg:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(34,158,217,.42)}
+  .btn-mail{background:linear-gradient(135deg,#0A1128,#1B2A4E);color:#fff;box-shadow:0 8px 22px rgba(10,17,40,.28)}
+  .btn-mail:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(10,17,40,.4)}
+  .btn-send:active{transform:translateY(0) scale(.98)}
+  .btn-send:focus-visible{outline:3px solid #FCD34D;outline-offset:3px}
+  .form-note{font-size:12.5px;color:var(--muted);text-align:center;padding:12px 22px 22px;line-height:1.5}
+
+  .contacts{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;max-width:1000px;margin:0 auto}
+  .contact-btn{display:flex;flex-direction:column;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px 16px;box-shadow:var(--shadow);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;text-align:center}
+  .contact-btn:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:var(--amber)}
+  .contact-ico{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:#0A1128;flex-shrink:0}
+  .contact-ico svg{width:26px;height:26px;fill:#fff}
+  .contact-btn.ig .contact-ico{background:linear-gradient(45deg,#F58529,#DD2A7B,#8134AF,#515BD4)}
+  .contact-btn.tg .contact-ico{background:linear-gradient(135deg,#229ED9,#1C8FD0)}
+  .contact-btn.mail .contact-ico{background:linear-gradient(135deg,#0A1128,#1B2A4E)}
+  .contact-btn.th .contact-ico{background:#111}
+  .contact-btn strong{font-size:14.5px;font-weight:800}
+
+  .partner{background:radial-gradient(circle at 80% 20%,rgba(245,158,11,.18),transparent 55%),linear-gradient(135deg,#0A1128 0%,#1B2A4E 100%);border-radius:22px;padding:48px 36px;color:#fff;text-align:center;max-width:1000px;margin:0 auto}
+  .partner h3{font-size:26px;font-weight:800;margin-bottom:12px;letter-spacing:-.5px}
+  .partner p{color:rgba(255,255,255,.72);font-size:15.5px;margin-bottom:22px;max-width:640px;margin-left:auto;margin-right:auto}
+  .partner a{color:var(--amber);font-weight:800;font-size:16px;border-bottom:1px solid rgba(245,158,11,.5);padding-bottom:2px;word-break:break-all}
+
+  footer{background:#0A1128;color:rgba(255,255,255,.62);padding:52px 20px 34px}
+  .footer-inner{max-width:1200px;margin:0 auto}
+  .footer-top{display:flex;justify-content:space-between;align-items:flex-start;gap:30px;flex-wrap:wrap;padding-bottom:32px;border-bottom:1px solid rgba(255,255,255,.1)}
+  .footer-brand{display:flex;align-items:center;gap:12px}
+  .footer-brand img{width:44px;height:44px;border-radius:10px;object-fit:cover;flex-shrink:0}
+  .footer-brand strong{color:#fff;font-size:16px;display:block}
+  .footer-brand span{font-size:10px;letter-spacing:1.4px;color:rgba(255,255,255,.45)}
+  .footer-links{display:flex;gap:24px;flex-wrap:wrap;font-size:14px}
+  .footer-links a{transition:color .2s ease}
+  .footer-links a:hover{color:var(--amber)}
+  .footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:26px;font-size:13px}
+  .lolo{display:inline-flex;align-items:center;gap:7px;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.4);color:var(--amber);font-weight:700;font-size:13px;padding:9px 18px;border-radius:999px;transition:.25s ease}
+  .lolo:hover{background:var(--amber);color:#0A1128;transform:translateY(-2px)}
+
+  .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#0A1128;color:#fff;font-size:14px;font-weight:700;padding:14px 24px;border-radius:999px;box-shadow:0 14px 40px rgba(10,17,40,.35);border:1px solid rgba(245,158,11,.4);opacity:0;pointer-events:none;transition:opacity .3s ease,transform .3s ease;z-index:200;max-width:calc(100% - 32px);text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media(max-width:960px){
+    .span-4,.span-3{grid-column:span 6}
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .contacts{grid-template-columns:repeat(2,1fr)}
+  }
+  @media(max-width:900px){.main-nav{display:none}}
+  @media(max-width:640px){
+    .span-4,.span-3{grid-column:span 12}
+    .form-table{grid-template-columns:1fr}
+    .form-cell:nth-child(odd){border-right:none}
+    .form-actions{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    .contacts{grid-template-columns:1fr}
+    .hero{padding:64px 20px 76px}
+    section{padding:60px 18px}
+    .partner{padding:34px 22px}
+    .brand-sub{display:none}
+    .hero-stats{gap:26px}
+    .footer-bottom{justify-content:center;text-align:center}
+  }
+  @media(max-width:380px){
+    .brand-title{font-size:14px}
+    .lang button{padding:6px 10px;font-size:11px}
+    .hero-actions{flex-direction:column;align-items:stretch}
+    .hero-actions .btn{width:100%}
+  }
+</style>
+</head>
+<body id="top">
+
+<header>
+  <div class="header-inner">
+    <a href="#top" class="brand" aria-label="Short World Course — наверх">
+      <img src="logo.jpg" alt="Short World Course">
+      <div class="brand-text">
+        <span class="brand-title" data-i18n="brand">Short World Course</span>
+        <span class="brand-sub" data-i18n="brandSub">Консалтинг по обучению за рубежом</span>
+      </div>
+    </a>
+    <nav class="main-nav">
+      <a href="index.html" data-i18n="navHome">Главная</a>
+      <a href="#countries" data-i18n="navCountries">Страны</a>
+      <a href="#apply" data-i18n="navApply">Заявка</a>
+      <a href="reviews.html" data-i18n="navReviews">Отзывы</a>
+      <a href="grants-and-cases.html" data-i18n="navGrants">Гранты</a>
+    </nav>
+    <div class="lang">
+      <button id="btnEN" onclick="setLang('en')">EN</button>
+      <button id="btnRU" class="active" onclick="setLang('ru')">RU</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag" data-i18n="heroTag">Обучение за рубежом для студентов из СНГ</div>
+    <h1 data-i18n="heroTitle">Курсы, программы 1–2 года и <span>поступление за рубеж</span></h1>
+    <p data-i18n="heroText">Short World Course помогает студентам из Беларуси, России, Казахстана и других стран СНГ поступить в США, Японию, Великобританию, Италию, Испанию, Португалию и Дубай. От языковых курсов на 2 недели до магистратуры после вуза — с индивидуальным планом и поддержкой до приезда.</p>
+    <div class="hero-actions">
+      <a href="#apply" class="btn btn-amber" data-i18n="heroBtn1">Получить индивидуальный план</a>
+      <a href="#countries" class="btn btn-ghost" data-i18n="heroBtn2">7 направлений</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><strong>7</strong><span data-i18n="stat1">направлений</span></div>
+      <div class="hero-stat"><strong>2–12</strong><span data-i18n="stat2">недели курсов</span></div>
+      <div class="hero-stat"><strong>1–2</strong><span data-i18n="stat3">года обучения</span></div>
+      <div class="hero-stat"><strong>100%</strong><span data-i18n="stat4">индивидуальный план</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec-white" id="countries">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-kicker" data-i18n="cKicker">Направления</div>
+      <h2 data-i18n="cTitle">Семь стран. Одна понятная стратегия.</h2>
+      <p data-i18n="cText">Выберите страну — форматы программ, пути поступления и реальные сроки.</p>
+    </div>
+    <div class="grid12">
+      <a href="usa.html" class="card span-4 reveal">
+        <div class="card-media"><img src="usa.jpg" alt="USA" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag tag-blue" data-i18n="tagUsa">Флагман</span>
+          <h3 data-i18n="cUsaT">США</h3>
+          <p data-i18n="cUsaP">Краткосрочные курсы и программы на 1–2 года с формой I-20, community college и языковые академии.</p>
+          <span class="card-link" data-i18n="more">Подробнее →</span>
+        </div>
+      </a>
+      <a href="japan.html" class="card span-4 reveal">
+        <div class="card-media"><img src="japan.jpg" alt="Japan" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag tag-rose" data-i18n="tagJapan">Культура + учёба</span>
+          <h3 data-i18n="cJapanT">Япония</h3>
+          <p data-i18n="cJapanP">Языковые школы, краткосрочное погружение и академические пути с понятной дорожной картой по визе и жилью.</p>
+          <span class="card-link" data-i18n="more">Подробнее →</span>
+        </div>
+      </a>
+      <a href="uk.html" class="card span-4 reveal">
+        <div class="card-media"><img src="uk.jpg" alt="United Kingdom" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag tag-purple" data-i18n="tagUk">Классика</span>
+          <h3 data-i18n="cUkT">Великобритания</h3>
+          <p data-i18n="cUkP">Foundation, pre-Master's и летние школы — сильный мост к топовым университетам.</p>
+          <span class="card-link" data-i18n="more">Подробнее →</span>
+        </div>
+      </a>
+      <a href="italy.html" class="card span-3 reveal">
+        <div class="card-media"><img src="italy.jpg" alt="Italy" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag tag-green" data-i18n="tagItaly">Европа</span>
+          <h3 data-i18n="cItalyT">Италия</h3>
+          <p data-i18n="cItalyP">Государственные университеты, стипендии и доступная оплата после вуза РБ, РФ или КЗ.</p>
+          <span class="card-link" data-i18n="more">Подробнее →</span>
+        </div>
+      </a>
+      <a href="spain.html" class="card span-3 reveal">
+        <div class="card-media"><img src="spain.jpg" alt="Spain" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag tag-amber" data-i18n="tagSpain">Язык</span>
+          <h3 data-i18n="cSpainT">Испания</h3>
+          <p data-i18n="cSpainP">Языковые годы и магистратура с низкой оплатой и яркой студенческой жизнью.</p>
+          <span class="card-link" data-i18n="more">Подробнее →</span>
+        </div>
+      </a>
+      <a href="portugal.html" class="card span-3 reveal">
+        <div class="card-media"><img src="portugal.jpg" alt="Portugal" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag tag-blue" data-i18n="tagPortugal">Выгода</span>
+          <h3 data-i18n="cPortugalT">Португалия</h3>
+          <p data-i18n="cPortugalP">Доступные государственные вузы и программы на английском с простым переездом.</p>
+          <span class="card-link" data-i18n="more">Подробнее →</span>
+        </div>
+      </a>
+      <a href="dubai.html" class="card span-3 reveal">
+        <div class="card-media"><img src="dubai.jpg" alt="Dubai" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag tag-purple" data-i18n="tagDubai">Быстрый старт</span>
+          <h3 data-i18n="cDubaiT">ОАЭ / Дубай</h3>
+          <p data-i18n="cDubaiP">Транснациональные кампусы, быстрое поступление и бизнес-хаб для старта карьеры.</p>
+          <span class="card-link" data-i18n="more">Подробнее →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="sec-soft">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-kicker" data-i18n="pKicker">Как мы работаем</div>
+      <h2 data-i18n="pTitle">Четыре шага к вашему плану</h2>
+      <p data-i18n="pText">Без агентств-посредников. Понятные сроки, честные цены и полный контроль над процессом.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="step-num">01</div><h4 data-i18n="s1T">Заявка</h4><p data-i18n="s1P">Вы рассказываете о цели, бюджете и документах через форму или Telegram-бот.</p></div>
+      <div class="step reveal"><div class="step-num">02</div><h4 data-i18n="s2T">Стратегическая сессия</h4><p data-i18n="s2P">Мы подбираем 2–3 реалистичные страны и программы под ваш профиль.</p></div>
+      <div class="step reveal"><div class="step-num">03</div><h4 data-i18n="s3T">Индивидуальный план</h4><p data-i18n="s3P">Вы получаете пошаговую дорожную карту: документы, дедлайны, расходы, виза и жильё.</p></div>
+      <div class="step reveal"><div class="step-num">04</div><h4 data-i18n="s4T">Поддержка до приезда</h4><p data-i18n="s4P">Мы на связи на этапах подачи, интервью и первых недель за рубежом.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec-white" id="apply">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-kicker" data-i18n="fKicker">Заявка</div>
+      <h2 data-i18n="fTitle">Запросите индивидуальный план</h2>
+      <p data-i18n="fText">Заполните форму — мы ответим с подходящим маршрутом и следующими шагами.</p>
+    </div>
+    <div class="form-wrap reveal">
+      <div class="form-head">
+        <h3 data-i18n="formTitle">Расскажите о вашей цели</h3>
+        <p data-i18n="formSub">Ответим с реалистичным маршрутом и следующими шагами</p>
+      </div>
+      <div class="form-table">
+        <div class="form-cell">
+          <label for="fName" data-i18n="lName">Имя</label>
+          <input id="fName" type="text" autocomplete="name" data-i18n-ph="phName" placeholder="Ваше имя">
+        </div>
+        <div class="form-cell">
+          <label for="fContact" data-i18n="lContact">Контакт (Email / TG / IG)</label>
+          <input id="fContact" type="text" autocomplete="email" data-i18n-ph="phContact" placeholder="example@mail.com или @username">
+        </div>
+        <div class="form-cell">
+          <label for="fCountry" data-i18n="lCountry">Страна</label>
+          <select id="fCountry">
+            <option value="USA" data-i18n="optUsa">США</option>
+            <option value="Japan" data-i18n="optJapan">Япония</option>
+            <option value="United Kingdom" data-i18n="optUk">Великобритания</option>
+            <option value="Italy" data-i18n="optItaly">Италия</option>
+            <option value="Spain" data-i18n="optSpain">Испания</option>
+            <option value="Portugal" data-i18n="optPortugal">Португалия</option>
+            <option value="UAE / Dubai" data-i18n="optDubai">ОАЭ / Дубай</option>
+          </select>
+        </div>
+        <div class="form-cell">
+          <label for="fFormat" data-i18n="lFormat">Формат</label>
+          <select id="fFormat">
+            <option value="2–12 weeks" data-i18n="optWeeks">2–12 недель</option>
+            <option value="1–2 years" data-i18n="optYears">1–2 года</option>
+            <option value="After university (BY / RU / KZ)" data-i18n="optAfter">После вуза РБ, РФ или КЗ</option>
+            <option value="Grants & scholarships" data-i18n="optGrants">Гранты и стипендии</option>
+          </select>
+        </div>
+        <div class="form-cell full">
+          <label for="fText" data-i18n="lMessage">Текст запроса</label>
+          <textarea id="fText" data-i18n-ph="phMessage" placeholder="Расскажите об образовании, бюджете и планах..."></textarea>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn-send btn-tg" type="button" onclick="sendTG()" data-i18n="sendTg">Отправить в Telegram-бот</button>
+        <button class="btn-send btn-mail" type="button" onclick="sendMail()" data-i18n="sendMail">Отправить на Email</button>
+      </div>
+      <div class="form-note" data-i18n="formNote">Отправляя заявку, вы соглашаетесь на связь по вашему запросу.</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec-soft" id="contacts">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-kicker" data-i18n="ctKicker">Контакты</div>
+      <h2 data-i18n="ctTitle">Свяжитесь с нами</h2>
+      <p data-i18n="ctText">Выберите удобный канал — ответим в течение дня.</p>
+    </div>
+    <div class="contacts">
+      <a class="contact-btn tg reveal" href="https://t.me/shortworldcoursebot" target="_blank" rel="noopener" aria-label="Telegram">
+        <div class="contact-ico"><svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg></div>
+        <strong>Telegram</strong>
+      </a>
+      <a class="contact-btn mail reveal" href="mailto:shortworldcourse@gmail.com" aria-label="Email">
+        <div class="contact-ico"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
+        <strong>Email</strong>
+      </a>
+      <a class="contact-btn ig reveal" href="https://www.instagram.com/shortworldcourse/" target="_blank" rel="noopener" aria-label="Instagram">
+        <div class="contact-ico"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm10 2H7a3 3 0 00-3 3v10a3 3 0 003 3h10a3 3 0 003-3V7a3 3 0 00-3-3zm-5 3a5 5 0 110 10 5 5 0 010-10zm0 2a3 3 0 100 6 3 3 0 000-6zm5.5-1a1 1 0 110 2 1 1 0 010-2z"/></svg></div>
+        <strong>Instagram</strong>
+      </a>
+      <a class="contact-btn th reveal" href="https://www.threads.com/@shortworldcourse" target="_blank" rel="noopener" aria-label="Threads">
+        <div class="contact-ico"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10c3.3 0 6.3-1.6 8.1-4.1l-1.6-1.3A8 8 0 0112 20a8 8 0 110-16 8 8 0 017.8 6.2c-.9-.5-1.9-.7-2.9-.7-3.5 0-5.9 2.1-5.9 5 0 2.6 2 4.5 4.9 4.5 2 0 3.7-.8 4.9-2.2.5.9.8 2 .8 3.2v1.4h2V15c0-1.7-.4-3.2-1.2-4.4C19.9 4.6 16.4 2 12 2zm.3 12.2c-1.6 0-2.7-.9-2.7-2.2 0-1.3 1.1-2.2 2.7-2.2 1.3 0 2.5.4 3.3 1 .4 1.5-.5 3.4-3.3 3.4z"/></svg></div>
+        <strong>Threads</strong>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="sec-white">
+  <div class="container">
+    <div class="partner reveal">
+      <h3 data-i18n="parT">Для образовательных партнёров и школ</h3>
+      <p data-i18n="parP">Мы сотрудничаем со школами, вузами и агентствами, чтобы строить прозрачные траектории обучения за рубежом.</p>
+      <a href="mailto:shortworldcourse@gmail.com">shortworldcourse@gmail.com</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="logo.jpg" alt="Short World Course">
+        <div><strong>Short World Course</strong><span>GLOBAL STUDY CONSULTING</span></div>
+      </div>
+      <div class="footer-links">
+        <a href="#countries" data-i18n="flCountries">Страны</a>
+        <a href="#apply" data-i18n="flApply">Заявка</a>
+        <a href="reviews.html" data-i18n="flReviews">Отзывы</a>
+        <a href="usa.html" data-i18n="flUsa">США</a>
+        <a href="japan.html" data-i18n="flJapan">Япония</a>
+        <a href="uk.html" data-i18n="flUk">Великобритания</a>
+        <a href="italy.html" data-i18n="flItaly">Италия</a>
+        <a href="spain.html" data-i18n="flSpain">Испания</a>
+        <a href="portugal.html" data-i18n="flPortugal">Португалия</a>
+        <a href="dubai.html" data-i18n="flDubai">Дубай</a>
+        <a href="grants-and-cases.html" data-i18n="flGrants">Гранты и кейсы</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span data-i18n="copyright">© 2025 Short World Course. Все права защищены.</span>
+      <a class="lolo" href="https://lololandingpage.netlify.app/" target="_blank" rel="noopener">✨ Made by LoloLandingPage</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const I18N = {
+  ru: {
+    brand:"Short World Course", brandSub:"Консалтинг по обучению за рубежом",
+    navHome:"Главная", navCountries:"Страны", navApply:"Заявка", navReviews:"Отзывы", navGrants:"Гранты",
+    heroTag:"Обучение за рубежом для студентов из СНГ",
+    heroTitle:'Курсы, программы 1–2 года и <span>поступление за рубеж</span>',
+    heroText:"Short World Course помогает студентам из Беларуси, России, Казахстана и других стран СНГ поступить в США, Японию, Великобританию, Италию, Испанию, Португалию и Дубай. От языковых курсов на 2 недели до магистратуры после вуза — с индивидуальным планом и поддержкой до приезда.",
+    heroBtn1:"Получить индивидуальный план", heroBtn2:"7 направлений",
+    stat1:"направлений", stat2:"недели курсов", stat3:"года обучения", stat4:"индивидуальный план",
+    cKicker:"Направления", cTitle:"Семь стран. Одна понятная стратегия.",
+    cText:"Выберите страну — форматы программ, пути поступления и реальные сроки.",
+    tagUsa:"Флагман", cUsaT:"США", cUsaP:"Краткосрочные курсы и программы на 1–2 года с формой I-20, community college и языковые академии.",
+    tagJapan:"Культура + учёба", cJapanT:"Япония", cJapanP:"Языковые школы, краткосрочное погружение и академические пути с понятной дорожной картой по визе и жилью.",
+    tagUk:"Классика", cUkT:"Великобритания", cUkP:"Foundation, pre-Master's и летние школы — сильный мост к топовым университетам.",
+    tagItaly:"Европа", cItalyT:"Италия", cItalyP:"Государственные университеты, стипендии и доступная оплата после вуза РБ, РФ или КЗ.",
+    tagSpain:"Язык", cSpainT:"Испания", cSpainP:"Языковые годы и магистратура с низкой оплатой и яркой студенческой жизнью.",
+    tagPortugal:"Выгода", cPortugalT:"Португалия", cPortugalP:"Доступные государственные вузы и программы на английском с простым переездом.",
+    tagDubai:"Быстрый старт", cDubaiT:"ОАЭ / Дубай", cDubaiP:"Транснациональные кампусы, быстрое поступление и бизнес-хаб для старта карьеры.",
+    more:"Подробнее →",
+    pKicker:"Как мы работаем", pTitle:"Четыре шага к вашему плану",
+    pText:"Без агентств-посредников. Понятные сроки, честные цены и полный контроль над процессом.",
+    s1T:"Заявка", s1P:"Вы рассказываете о цели, бюджете и документах через форму или Telegram-бот.",
+    s2T:"Стратегическая сессия", s2P:"Мы подбираем 2–3 реалистичные страны и программы под ваш профиль.",
+    s3T:"Индивидуальный план", s3P:"Вы получаете пошаговую дорожную карту: документы, дедлайны, расходы, виза и жильё.",
+    s4T:"Поддержка до приезда", s4P:"Мы на связи на этапах подачи, интервью и первых недель за рубежом.",
+    fKicker:"Заявка", fTitle:"Запросите индивидуальный план",
+    fText:"Заполните форму — мы ответим с подходящим маршрутом и следующими шагами.",
+    formTitle:"Расскажите о вашей цели", formSub:"Ответим с реалистичным маршрутом и следующими шагами",
+    lName:"Имя", phName:"Ваше имя",
+    lContact:"Контакт (Email / TG / IG)", phContact:"example@mail.com или @username",
+    lCountry:"Страна", optUsa:"США", optJapan:"Япония", optUk:"Великобритания", optItaly:"Италия",
+    optSpain:"Испания", optPortugal:"Португалия", optDubai:"ОАЭ / Дубай",
+    lFormat:"Формат", optWeeks:"2–12 недель", optYears:"1–2 года",
+    optAfter:"После вуза РБ, РФ или КЗ", optGrants:"Гранты и стипендии",
+    lMessage:"Текст запроса", phMessage:"Расскажите об образовании, бюджете и планах...",
+    sendTg:"Отправить в Telegram-бот", sendMail:"Отправить на Email",
+    formNote:"Отправляя заявку, вы соглашаетесь на связь по вашему запросу.",
+    ctKicker:"Контакты", ctTitle:"Свяжитесь с нами", ctText:"Выберите удобный канал — ответим в течение дня.",
+    parT:"Для образовательных партнёров и школ",
+    parP:"Мы сотрудничаем со школами, вузами и агентствами, чтобы строить прозрачные траектории обучения за рубежом.",
+    flCountries:"Страны", flApply:"Заявка", flReviews:"Отзывы", flUsa:"США", flJapan:"Япония", flUk:"Великобритания",
+    flItaly:"Италия", flSpain:"Испания", flPortugal:"Португалия", flDubai:"Дубай",
+    flGrants:"Гранты и кейсы",
+    copyright:"© 2025 Short World Course. Все права защищены.",
+    copied:"Текст скопирован — открываем Telegram"
+  },
+  en: {
+    brand:"Short World Course", brandSub:"Global Study Consulting",
+    navHome:"Home", navCountries:"Countries", navApply:"Apply", navReviews:"Reviews", navGrants:"Grants",
+    heroTag:"Study abroad for students from CIS countries",
+    heroTitle:'Courses, 1–2 year programs &amp; <span>global admission</span>',
+    heroText:"Short World Course helps students from Belarus, Russia, Kazakhstan and other CIS countries apply to the USA, Japan, UK, Italy, Spain, Portugal and Dubai. From 2-week language courses to a Master's after your home university — with an individual plan and support until arrival.",
+    heroBtn1:"Get my individual plan", heroBtn2:"7 destinations",
+    stat1:"destinations", stat2:"weeks programs", stat3:"years degrees", stat4:"individual plan",
+    cKicker:"Destinations", cTitle:"Seven countries. One clear strategy.",
+    cText:"Choose a country to see program formats, admission routes and realistic timelines.",
+    tagUsa:"Flagship", cUsaT:"USA", cUsaP:"Short-term courses and 1–2 year programs with Form I-20, community college and language academy routes.",
+    tagJapan:"Culture + study", cJapanT:"Japan", cJapanP:"Language schools, short-term immersion and academic paths with a clear roadmap for visas and housing.",
+    tagUk:"Classic", cUkT:"United Kingdom", cUkP:"Foundation, pre-Master's and short summer schools — a strong bridge to top-ranked universities.",
+    tagItaly:"Europe", cItalyT:"Italy", cItalyP:"Public universities, scholarships and affordable tuition after a degree from BY, RU or KZ.",
+    tagSpain:"Language", cSpainT:"Spain", cSpainP:"Spanish language years and Master's programs with low tuition and a vibrant student life.",
+    tagPortugal:"Value", cPortugalT:"Portugal", cPortugalP:"Affordable public universities and English-taught programs with a simple relocation path.",
+    tagDubai:"Fast track", cDubaiT:"UAE / Dubai", cDubaiP:"Transnational campuses, fast admission and a business hub for your career start.",
+    more:"Read more →",
+    pKicker:"How we work", pTitle:"Four steps to your plan",
+    pText:"No agencies in the middle. Clear timelines, honest pricing and full control over the process.",
+    s1T:"Free request", s1P:"You share your goal, budget and documents through the form or Telegram bot.",
+    s2T:"Strategy session", s2P:"We match you with 2–3 realistic countries and programs that fit your profile.",
+    s3T:"Individual plan", s3P:"You get a step-by-step roadmap: documents, deadlines, costs, visa and housing.",
+    s4T:"Support until arrival", s4P:"We stay in touch through application, interview and the first weeks abroad.",
+    fKicker:"Application", fTitle:"Request your individual plan",
+    fText:"Fill in the form — we will reply with a tailored route and next steps.",
+    formTitle:"Tell us about your goal", formSub:"We will reply with a realistic route and next steps",
+    lName:"Name", phName:"Your name",
+    lContact:"Contact (Email / TG / IG)", phContact:"example@mail.com or @username",
+    lCountry:"Country", optUsa:"USA", optJapan:"Japan", optUk:"United Kingdom", optItaly:"Italy",
+    optSpain:"Spain", optPortugal:"Portugal", optDubai:"UAE / Dubai",
+    lFormat:"Format", optWeeks:"2–12 weeks", optYears:"1–2 years",
+    optAfter:"After university (BY / RU / KZ)", optGrants:"Grants & scholarships",
+    lMessage:"Your request", phMessage:"Tell us about your education, budget and plans...",
+    sendTg:"Send to Telegram Bot", sendMail:"Send to Email",
+    formNote:"By sending you agree to be contacted about your study request.",
+    ctKicker:"Contacts", ctTitle:"Get in touch", ctText:"Choose a channel — we reply within a day.",
+    parT:"For Educational Partners &amp; Schools",
+    parP:"We collaborate with schools, universities and agencies to build transparent study-abroad tracks.",
+    flCountries:"Countries", flApply:"Apply", flReviews:"Reviews", flUsa:"USA", flJapan:"Japan", flUk:"UK",
+    flItaly:"Italy", flSpain:"Spain", flPortugal:"Portugal", flDubai:"Dubai",
+    flGrants:"Grants &amp; Cases",
+    copyright:"© 2025 Short World Course. All rights reserved.",
+    copied:"Text copied — Telegram is opening"
+  }
+};
+
+let currentLang = "ru";
+try{ currentLang = localStorage.getItem("swc_lang") || "ru"; }catch(e){}
+
+function setLang(lang){
+  currentLang = lang;
+  try{ localStorage.setItem("swc_lang", lang); }catch(e){}
+  document.documentElement.lang = lang;
+  const dict = I18N[lang];
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const k = el.getAttribute("data-i18n");
+    if(dict[k] !== undefined) el.innerHTML = dict[k];
+  });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el=>{
+    const k = el.getAttribute("data-i18n-ph");
+    if(dict[k] !== undefined) el.setAttribute("placeholder", dict[k]);
+  });
+  document.getElementById("btnEN").classList.toggle("active", lang==="en");
+  document.getElementById("btnRU").classList.toggle("active", lang==="ru");
+}
+
+function getFormText(){
+  const name = document.getElementById("fName").value.trim();
+  const contact = document.getElementById("fContact").value.trim();
+  const country = document.getElementById("fCountry").value;
+  const format = document.getElementById("fFormat").value;
+  const text = document.getElementById("fText").value.trim();
+  const head = currentLang === "ru" ? "Заявка с сайта Short World Course:" : "Application from Short World Course website:";
+  return `${head}\n` +
+    (currentLang === "ru" ? "Имя" : "Name") + `: ${name}\n` +
+    (currentLang === "ru" ? "Контакт" : "Contact") + `: ${contact}\n` +
+    (currentLang === "ru" ? "Страна" : "Country") + `: ${country}\n` +
+    (currentLang === "ru" ? "Формат" : "Format") + `: ${format}\n` +
+    (currentLang === "ru" ? "Запрос" : "Request") + `: ${text}`;
+}
+
+function copyToClipboard(txt){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).catch(()=>{});
+  } else {
+    const ta = document.createElement("textarea");
+    ta.value = txt; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try{document.execCommand("copy")}catch(e){}
+    document.body.removeChild(ta);
+  }
+}
+
+let toastTimer = null;
+function showToast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove("show"), 2200);
+}
+
+function sendTG(){
+  const msg = getFormText();
+  copyToClipboard(msg);
+  showToast(I18N[currentLang].copied || "Copied");
+  window.open("https://t.me/shortworldcoursebot?text=" + encodeURIComponent(msg), "_blank");
+}
+
+function sendMail(){
+  const msg = getFormText();
+  const subject = currentLang === "ru" ? "Заявка на индивидуальный план — Short World Course" : "Individual Plan Request — Short World Course";
+  window.location.href = "mailto:shortworldcourse@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(msg);
+}
+
+document.addEventListener("DOMContentLoaded", ()=>{
+  document.body.classList.add("js-ready");
+  setLang(currentLang);
+  const els = document.querySelectorAll(".reveal");
+  if("IntersectionObserver" in window){
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ e.target.classList.add("visible"); io.unobserve(e.target); }
+      });
+    }, {threshold:0.01, rootMargin:"0px 0px 0px 0px"});
+    els.forEach(el=>io.observe(el));
+  } else {
+    els.forEach(el=>el.classList.add("visible"));
+  }
+  setTimeout(()=>{
+    document.querySelectorAll(".reveal:not(.visible)").forEach(el=>el.classList.add("visible"));
+  }, 1500);
+});
+</script>
+</body>
+</html>
