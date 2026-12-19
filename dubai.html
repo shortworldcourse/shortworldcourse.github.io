@@ -3,6 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <script>
+  (function(){
+    try{
+      var l = localStorage.getItem('swc_lang') || 'ru';
+      document.documentElement.lang = l;
+    }catch(e){}
+  })();
+</script> 
 <title>UAE / Dubai — Short World Course</title>
 <meta name="description" content="Study in Dubai: transnational campuses, fast admission and a business hub.">
 <link rel="icon" href="logo.jpg" type="image/jpeg">
