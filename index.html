@@ -416,8 +416,9 @@
   .lolo:hover{background:var(--amber);color:#0A1128;transform:translateY(-2px)}
 
   /* ---------- REVEAL ---------- */
-  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
-  .reveal.visible{opacity:1;transform:translateY(0)}
+  .reveal{opacity:1;transform:none;transition:opacity .45s ease,transform .45s ease}
+.js-ready .reveal{opacity:0;transform:translateY(18px)}
+.js-ready .reveal.visible{opacity:1;transform:translateY(0);will-change:opacity,transform}
 
   /* ---------- TOAST ---------- */
   .toast{
@@ -1042,7 +1043,6 @@ function sendReview(){
 /* ---------- INIT ---------- */
 document.addEventListener("DOMContentLoaded", ()=>{
   setLang(currentLang);
-
   const els = document.querySelectorAll(".reveal");
   if("IntersectionObserver" in window){
     const io = new IntersectionObserver((entries)=>{
@@ -1052,11 +1052,15 @@ document.addEventListener("DOMContentLoaded", ()=>{
           io.unobserve(e.target);
         }
       });
-    }, {threshold:0.12, rootMargin:"0px 0px -40px 0px"});
+    }, {threshold:0.01, rootMargin:"0px 0px 0px 0px"});
     els.forEach(el=>io.observe(el));
   } else {
     els.forEach(el=>el.classList.add("visible"));
   }
+  setTimeout(()=>{
+    document.querySelectorAll(".reveal:not(.visible)").forEach(el=>el.classList.add("visible"));
+  }, 1500);
+});
 });
 </script>
 </body>
